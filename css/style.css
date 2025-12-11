@@ -1,0 +1,56 @@
+html, body{
+    height: 100%;
+    font-family: 'Fira Code', monospace;
+}
+
+#wrapper{
+    height: 100%;
+    width: 100%;
+    display: flex;
+}
+
+#left-panel{
+    height: 100%;
+    width: 20%;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-right: #6d6d6d 2px solid;
+}
+
+#right-panel{
+    height: calc(100% - 40px);
+    width: 100%;
+    background: #252526;
+    color: #d4d4d4;
+}
+
+#tabs{
+    background: #1e1e1e;
+    height: 40px;
+    width: 100%;
+}
+
+.btn {
+  background-color: #007acc;
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  font-family: "Fira Code", monospace;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background-color: #1088e6;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+#hero{
+    display: none;
+
+}
