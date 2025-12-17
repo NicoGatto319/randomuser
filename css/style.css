@@ -1,56 +1,91 @@
 html, body{
     height: 100%;
-    font-family: 'Fira Code', monospace;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
 }
 
-#wrapper{
+#main-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
     height: 100%;
     width: 100%;
+}
+    
+#sidebar {
+    grid-row: span 5 / span 5;
+    background: #181818;
+    border-right: 1px solid #2b2b2b;
+}
+
+#main-panel {
+    grid-column: span 4 / span 4;
+    grid-row: span 5 / span 5;
+    background: #1e1e1e;
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 300px;
+    height: 100%;
+}
+
+#workspace{
+    width: 100%;
+    height: auto;
+}
+
+#terminal{
+    position: absolute;
+    background: #0c0c0c;
+    height: 300px;
+    width: 100%;
+    bottom: 0px;
+}
+
+#status-bar{
+    background: #007acc;
+    color: white;
+    width: 100%;
+    height: 20px;
+    position: fixed;
+    bottom: 0px;
+    padding-left: 10px;
+}
+
+#topbar{
+    height: 30px;
+    width: 100%;
+    background-color: #181818;
+}
+
+.topbar-file{
     display: flex;
+    align-items: center;
+    height: 30px;
+    background-color: #181818;
+    border-right: 1px solid #2b2b2b;
+    width: fit-content;
+    padding-right: 5px;
+    padding-left: 5px;
+    justify-content: space-between;
 }
 
-#left-panel{
-    height: 100%;
-    width: 20%;
-    background: #1e1e1e;
-    color: #d4d4d4;
-    border-right: #6d6d6d 2px solid;
+.topbar-file:nth-child(2){
+    margin-left: 20px;
 }
 
-#right-panel{
-    height: calc(100% - 40px);
-    width: 100%;
-    background: #252526;
-    color: #d4d4d4;
+.folder{
+    color: white; 
+    font-family: Verdana, Geneva, Tahoma, sans-serif; 
+    font-size: 10pt; 
+    padding-left: 5px; 
+    display: flex; 
+    height: 20px;
+    align-items: center;
 }
 
-#tabs{
-    background: #1e1e1e;
-    height: 40px;
-    width: 100%;
-}
-
-.btn {
-  background-color: #007acc;
-  color: #ffffff;
-  padding: 0.6rem 1.2rem;
-  border: none;
-  border-radius: 4px;
-  font-family: "Fira Code", monospace;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.1s ease;
-}
-
-.btn:hover {
-  background-color: #1088e6;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-#hero{
-    display: none;
-
+.folder:hover{
+    cursor: pointer;
+    background-color: #2a2d2e;
 }

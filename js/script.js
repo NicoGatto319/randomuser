@@ -1,24 +1,8 @@
 "use strict";
 
-const workspace = document.getElementById("right-panel");
-let openTabs = 0;
-
-if(openTabs == 0){
-    showHero();
-}
-
-function generateUser(){
-
-}
-
-function addTab(){
+function toggleFolder(e){
+    console.log(e.currentTarget.children[0].src);
     
-}
-
-function showHero(){
-    const hero = document.getElementById("hero");
-    hero.style.display = "block";
-    workspace.style.display = "flex";
-    workspace.style.alignItems = "center";
-    workspace.style.justifyContent = "center";
+    e.currentTarget.children[0].src = e.currentTarget.children[0].dataset.open == "true" ? "./img/openFolder.png" : "./img/closedFolder.png";
+    e.currentTarget.children[0].dataset.open =  e.currentTarget.children[0].dataset.open == "true" ? "false" : "true";
 }
