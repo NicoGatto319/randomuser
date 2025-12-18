@@ -89,3 +89,52 @@ html, body{
     cursor: pointer;
     background-color: #2a2d2e;
 }
+
+.editor-tabs {
+  display: flex;
+  background: #252526;
+  border-bottom: 1px solid #1b1b1b;
+  height: 35px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  color: #cccccc;
+  font-size: 13px;
+  border-right: 1px solid #1b1b1b;
+  cursor: default;
+}
+
+.tab.active {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-top: 2px solid #007acc;
+}
+
+.tab:not(.active):hover {
+  background: #2a2d2e;
+}
+
+.file-icon {
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.close {
+  margin-left: 6px;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.tab:hover .close {
+  opacity: 1;
+}
+
+.close:hover {
+  color: #f48771;
+}
