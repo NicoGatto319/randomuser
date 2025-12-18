@@ -17,22 +17,34 @@
                 <img src="./img/openFolder.png" alt=""> 
                 <p style="padding-left: 3px;">Randomuser</p>
             </div>
+
+            <div class="side-file active" data-id="0">
+                <span style="color: #f4bf75;" class="file-icon">JS</span>
+                <p style="padding-left: 3px;">randomUser.js</p>
+            </div>
+
+            <div class="side-file" data-id="1">
+                <span style="background: #519aba; color: white;" class="file-icon">MD</span>
+                <span class="file-name">README.md</span>
+            </div>
         </div>
         <div id="main-panel">
             <div id="workspace">
-                <div class="editor-tabs">
-                    <div class="tab active">
-                        <span style="background: #cbcb41; color: white;" class="file-icon">JS</span>
+                <div id="editor-tabs">
+                    <div class="tab active" data-id="0">
+                        <span style="color: #f4bf75;" class="file-icon">JS</span>
                         <span class="file-name active">randomUser.js</span>
                         <span class="close">✕</span>
                     </div>
 
-                    <div class="tab">
+                    <div class="tab" data-id="1">
                         <span style="background: #519aba; color: white;" class="file-icon">MD</span>
                         <span class="file-name">README.md</span>
                         <span class="close">✕</span>
                     </div>
                 </div>
+
+                <div id="file"></div>
             </div>
             <div id="terminal"></div>
         </div>

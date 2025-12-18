@@ -1,4 +1,4 @@
-html, body{
+html,body {
     height: 100%;
     width: 100%;
     padding: 0px;
@@ -13,7 +13,7 @@ html, body{
     height: 100%;
     width: 100%;
 }
-    
+
 #sidebar {
     grid-row: span 5 / span 5;
     background: #181818;
@@ -30,12 +30,12 @@ html, body{
     height: 100%;
 }
 
-#workspace{
+#workspace {
     width: 100%;
     height: auto;
 }
 
-#terminal{
+#terminal {
     position: absolute;
     background: #0c0c0c;
     height: 300px;
@@ -43,7 +43,7 @@ html, body{
     bottom: 0px;
 }
 
-#status-bar{
+#status-bar {
     background: #007acc;
     color: white;
     width: 100%;
@@ -53,13 +53,13 @@ html, body{
     padding-left: 10px;
 }
 
-#topbar{
+#topbar {
     height: 30px;
     width: 100%;
     background-color: #181818;
 }
 
-.topbar-file{
+.topbar-file {
     display: flex;
     align-items: center;
     height: 30px;
@@ -71,70 +71,91 @@ html, body{
     justify-content: space-between;
 }
 
-.topbar-file:nth-child(2){
+.topbar-file:nth-child(2) {
     margin-left: 20px;
 }
 
-.folder{
-    color: white; 
-    font-family: Verdana, Geneva, Tahoma, sans-serif; 
-    font-size: 10pt; 
-    padding-left: 5px; 
-    display: flex; 
+.folder {
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 10pt;
+    padding-left: 5px;
+    display: flex;
     height: 20px;
     align-items: center;
+    user-select: none;
 }
 
-.folder:hover{
+.folder:hover {
     cursor: pointer;
     background-color: #2a2d2e;
 }
 
-.editor-tabs {
-  display: flex;
-  background: #252526;
-  border-bottom: 1px solid #1b1b1b;
-  height: 35px;
+#editor-tabs {
+    display: flex;
+    background: #252526;
+    border-bottom: 1px solid #1b1b1b;
+    height: 35px;
 }
 
 .tab {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 12px;
-  color: #cccccc;
-  font-size: 13px;
-  border-right: 1px solid #1b1b1b;
-  cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    color: #cccccc;
+    font-size: 13px;
+    border-right: 1px solid #1b1b1b;
+    cursor: default;
 }
 
 .tab.active {
-  background: #1e1e1e;
-  color: #ffffff;
-  border-top: 2px solid #007acc;
+    background: #1e1e1e;
+    color: #ffffff;
+    border-top: 2px solid #007acc;
 }
 
 .tab:not(.active):hover {
-  background: #2a2d2e;
+    background: #2a2d2e;
 }
 
 .file-icon {
-  font-size: 11px;
-  padding: 2px 4px;
-  border-radius: 3px;
-  font-weight: 600;
+    font-size: 11px;
+    padding: 2px;
+    border-radius: 3px;
+    font-weight: 600;
 }
 
 .close {
-  margin-left: 6px;
-  font-size: 11px;
-  opacity: 0.6;
+    margin-left: 6px;
+    font-size: 11px;
+    opacity: 0.6;
 }
 
 .tab:hover .close {
-  opacity: 1;
+    opacity: 1;
 }
 
 .close:hover {
-  color: #f48771;
+    color: #f48771;
+}
+
+.side-file {
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 8pt;
+    padding-left: 15%;
+    display: flex;
+    gap: 2px;
+    height: 20px;
+    align-items: center;
+}
+
+.side-file.active {
+    background-color: #37373d;
+}
+
+.side-file:not(.active):hover {
+    cursor: pointer;
+    background-color: #2a2d2e;
 }

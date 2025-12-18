@@ -1,8 +1,77 @@
 "use strict";
 
-function toggleFolder(e){
-    console.log(e.currentTarget.children[0].src);
-    
+setup();
+
+function setup(){
+    const tabsContainer = document.getElementById("editor-tabs");
+
+    tabsContainer.addEventListener("click", function (event) {
+        const tab = event.target.closest(".tab");
+        if (!tab) return;
+
+        if (event.target.classList.contains("close")) {
+            closeTab(tab);        
+            return;
+        }    
+
+        toggleActiveTab(tab);
+    });
+
+    const sideFiles = [...document.getElementsByClassName("side-file")];
+    const tabs = [...document.getElementsByClassName("tab")];
+
+    sideFiles.forEach(file => {
+        file.addEventListener("click", function(){            
+            const tab = tabs.find(t => t.dataset.id === this.dataset.id);
+            if(tab){
+                toggleActiveTab(tab);
+            }
+
+            toggleActiveSideFile(this);
+        });
+    });
+}
+
+function toggleFolder(e){    
     e.currentTarget.children[0].src = e.currentTarget.children[0].dataset.open == "true" ? "./img/openFolder.png" : "./img/closedFolder.png";
     e.currentTarget.children[0].dataset.open =  e.currentTarget.children[0].dataset.open == "true" ? "false" : "true";
+
+    const sideFiles = [...document.getElementsByClassName("side-file")];
+
+    sideFiles.forEach(file => {
+        file.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+    });
+}
+
+function toggleActiveTab(tab){
+    const activeTab = document.getElementsByClassName("tab active")[0];
+    
+    if(activeTab.textContent != tab.textContent){
+        activeTab.classList.remove("active");
+        tab.classList.add("active");
+    }
+
+    const sideFiles = [...document.getElementsByClassName("side-file")];
+
+    const sideFile = sideFiles.find(f => f.dataset.id === tab.dataset.id);
+    if(sideFile){
+        toggleActiveSideFile(sideFile);
+    }
+}
+
+function toggleActiveSideFile(file){
+    const activeFile = document.getElementsByClassName("side-file active")[0];
+    
+    if(activeFile.textContent != file.textContent){
+        activeFile.classList.remove("active");
+        file.classList.add("active");
+    }
+}
+
+function closeTab(tab){
+    tab.style.display = "none";
+
+    if(tab.classList.contains("active")){
+        toggleActiveTab(tab.nextElementSibling ? tab.nextElementSibling : tab.previousElementSibling);
+    }
 }
