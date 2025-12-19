@@ -6,49 +6,56 @@
     <title>Randomuser</title>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
     <link rel="stylesheet" href="./css/style.css">
     <script defer src="./js/script.js"></script>
 </head>
 <body>
-    <div id="main-grid">
-        <div id="sidebar">
-            <div class="folder" onclick="toggleFolder(event)" data-open="true">
-                <img src="./img/openFolder.png" alt=""> 
-                <p style="padding-left: 3px;">Randomuser</p>
-            </div>
+    <div class="container-fluid vh-100">
+        <div class="row h-100">
 
-            <div class="side-file active" data-id="0">
-                <span style="color: #f4bf75;" class="file-icon">JS</span>
-                <p style="padding-left: 3px;">randomUser.js</p>
-            </div>
-
-            <div class="side-file" data-id="1">
-                <span style="background: #519aba; color: white;" class="file-icon">MD</span>
-                <span class="file-name">README.md</span>
-            </div>
-        </div>
-        <div id="main-panel">
-            <div id="workspace">
-                <div id="editor-tabs">
-                    <div class="tab active" data-id="0">
-                        <span style="color: #f4bf75;" class="file-icon">JS</span>
-                        <span class="file-name active">randomUser.js</span>
-                        <span class="close">✕</span>
-                    </div>
-
-                    <div class="tab" data-id="1">
-                        <span style="background: #519aba; color: white;" class="file-icon">MD</span>
-                        <span class="file-name">README.md</span>
-                        <span class="close">✕</span>
-                    </div>
+            <div id="sidebar" class="col-12 col-md-2 p-2">
+                <div class="folder" onclick="toggleFolder(event)" data-open="true">
+                    <img src="./img/openFolder.png" alt="">
+                    <p class="ps-1 mb-0">Randomuser</p>
                 </div>
 
-                <div id="file"></div>
+                <div class="side-file active" data-id="0">
+                    <span style="color:#f4bf75" class="file-icon">JS</span>
+                    <p class="ps-1 mb-0">randomUser.js</p>
+                </div>
+
+                <div class="side-file" data-id="1">
+                    <span style="background:#519aba;color:white" class="file-icon">MD</span>
+                    <span class="file-name">README.md</span>
+                </div>
             </div>
-            <div id="terminal"></div>
+
+            <div id="main-panel" class="col">
+                <div id="workspace">
+                    <div id="editor-tabs">
+                        <div class="tab active" data-id="0">
+                            <span style="color: #f4bf75;" class="file-icon">JS</span>
+                            <span class="file-name active">randomUser.js</span>
+                            <span class="close">✕</span>
+                        </div>
+
+                        <div class="tab" data-id="1">
+                            <span style="background: #519aba; color: white;" class="file-icon">MD</span>
+                            <span class="file-name">README.md</span>
+                            <span class="close">✕</span>
+                        </div>
+                    </div>
+
+                    <div id="file"></div>
+                </div>
+                <div id="terminal"></div>
+            </div>
+           <div id="status-bar">
+                <div id="status-message">status</div>
+           </div>
         </div>
-        <div id="status-bar">status</div>
     </div>
 </body>
 </html>

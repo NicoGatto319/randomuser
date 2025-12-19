@@ -7,22 +7,16 @@ html,body {
 }
 
 #main-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(5, 1fr);
     height: 100%;
     width: 100%;
 }
 
 #sidebar {
-    grid-row: span 5 / span 5;
     background: #181818;
     border-right: 1px solid #2b2b2b;
 }
 
 #main-panel {
-    grid-column: span 4 / span 4;
-    grid-row: span 5 / span 5;
     background: #1e1e1e;
     position: relative;
     display: grid;
@@ -51,6 +45,8 @@ html,body {
     position: fixed;
     bottom: 0px;
     padding-left: 10px;
+    display: flex;
+    align-items: center;
 }
 
 #topbar {
@@ -78,12 +74,14 @@ html,body {
 .folder {
     color: white;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    font-size: 10pt;
+    font-size: 12pt;
     padding-left: 5px;
     display: flex;
     height: 20px;
     align-items: center;
     user-select: none;
+    margin-bottom: 5px;
+    font-weight: bold;
 }
 
 .folder:hover {
@@ -144,11 +142,12 @@ html,body {
     color: white;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 8pt;
-    padding-left: 15%;
+    padding-left: 40px;
     display: flex;
     gap: 2px;
     height: 20px;
     align-items: center;
+    font-size: 10pt;
 }
 
 .side-file.active {
