@@ -32,7 +32,7 @@ function setup(){
     });
 }
 
-function toggleFolder(e){    
+function toggleFolder(e){
     e.currentTarget.children[0].src = e.currentTarget.children[0].dataset.open == "true" ? "./img/openFolder.png" : "./img/closedFolder.png";
     e.currentTarget.children[0].dataset.open =  e.currentTarget.children[0].dataset.open == "true" ? "false" : "true";
 
@@ -48,7 +48,11 @@ function toggleActiveTab(tab){
     
     if(activeTab.textContent != tab.textContent){
         activeTab.classList.remove("active");
+
         tab.classList.add("active");
+        if(tab.style.display == "none"){
+            tab.style.display = "flex"
+        }
     }
 
     const sideFiles = [...document.getElementsByClassName("side-file")];
