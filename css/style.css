@@ -158,3 +158,12 @@ html,body {
     cursor: pointer;
     background-color: #2a2d2e;
 }
+
+.file-container{
+    display: none;
+    color: white;
+}
+
+.file-container.active{
+    display: block;
+}

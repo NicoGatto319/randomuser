@@ -55,6 +55,15 @@ function toggleActiveTab(tab){
         }
     }
 
+    const oldActiveFileContainer = document.getElementsByClassName("file-container active")[0];
+    console.log(oldActiveFileContainer);
+    
+    oldActiveFileContainer.classList.remove("active");
+
+    const a = [...document.querySelectorAll(`.file-container`)];
+    const letsgoski = a.find(l => l.dataset.id == tab.dataset.id);
+    letsgoski.classList.add("active");
+
     const sideFiles = [...document.getElementsByClassName("side-file")];
 
     const sideFile = sideFiles.find(f => f.dataset.id === tab.dataset.id);
@@ -75,7 +84,12 @@ function toggleActiveSideFile(file){
 function closeTab(tab){
     tab.style.display = "none";
 
-    if(tab.classList.contains("active")){
+    const openFiles = [...document.querySelectorAll(".tab")];
+    const found = openFiles.find(el => {
+        return getComputedStyle(el).display !== 'none';
+    });
+
+    if(tab.classList.contains("active") && found){
         toggleActiveTab(tab.nextElementSibling ? tab.nextElementSibling : tab.previousElementSibling);
     }
 }
