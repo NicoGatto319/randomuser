@@ -36,11 +36,25 @@ function toggleFolder(e){
     e.currentTarget.children[0].src = e.currentTarget.children[0].dataset.open == "true" ? "./img/openFolder.png" : "./img/closedFolder.png";
     e.currentTarget.children[0].dataset.open =  e.currentTarget.children[0].dataset.open == "true" ? "false" : "true";
 
-    const sideFiles = [...document.getElementsByClassName("side-file")];
+    if(e.currentTarget.textContent.includes("Users")){
+        const users = [...document.getElementsByClassName("user-file")];
+    
+        users.forEach(user => {
+            user.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+        });
+    }else{
+        const sideFiles = [...document.getElementsByClassName("side-file")];
+    
+        sideFiles.forEach(file => {
+            file.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+        });
 
-    sideFiles.forEach(file => {
-        file.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
-    });
+        users_folder.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+
+        users_folder.children[0].src = "./img/openFolder.png";
+        users_folder.dataset.open = "true";
+    }
+
 }
 
 function toggleActiveTab(tab){
@@ -60,9 +74,9 @@ function toggleActiveTab(tab){
     
     oldActiveFileContainer.classList.remove("active");
 
-    const a = [...document.querySelectorAll(`.file-container`)];
-    const letsgoski = a.find(l => l.dataset.id == tab.dataset.id);
-    letsgoski.classList.add("active");
+    const fileContainers = [...document.querySelectorAll(`.file-container`)];
+    const currentContainer = fileContainers.find(l => l.dataset.id == tab.dataset.id);
+    currentContainer.classList.add("active");
 
     const sideFiles = [...document.getElementsByClassName("side-file")];
 
