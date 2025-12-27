@@ -1,4 +1,5 @@
 "use strict";
+let usersGenerated = 2;
 
 function generateUsers() {
     const nResults = results.value;
@@ -19,10 +20,10 @@ function generateUsers() {
                 side_file.innerHTML = `
                 <span style="color:#808080" class="file-icon">PR</span>
                 <span class="file-name">${user.name.first}_${user.name.last}.preview</span>
-            `;
+                `;
 
                 side_file.classList.add("user-file", "side-file");
-                side_file.dataset.id = i + 2;
+                side_file.dataset.id = usersGenerated;
                 side_file.addEventListener("click", function () {
                     const fileContainer = document.getElementById("file-container");
                     let containerCreated = false;
@@ -46,14 +47,13 @@ function generateUsers() {
                             <div class="user-header text-center position-relative">
                                 <button
                                     class="btn btn-primary btn-sm position-absolute top-0 end-0 m-2 z-3"
-                                    onclick="toggleView(event)">
+                                    onclick="toggleView(event, ${this.dataset.id})">
                                     Mostra JSON
                                 </button>
 
                                 <img class="avatar" src="${user.picture.large}" />
                             </div>
 
-                            <!-- TEXT THAT CHANGES -->
                             <div class="user-text text-center">
                                 Ciao, il mio nome è
                             </div>
@@ -61,7 +61,6 @@ function generateUsers() {
                                 ${user.name.first} ${user.name.last}
                             </h1>
 
-                            <!-- ICONS -->
                             <div class="icon-row mt-3">
 
                                 <div class="icon-wrapper active"
@@ -103,6 +102,22 @@ function generateUsers() {
                             </div>
                         </div>
                         `;
+
+                        const jsonCode = document.createElement("div");
+                        jsonCode.style.display = "none";
+                        jsonCode.textContent = "Codice che non ho voglia di aggiungere rn";
+                        jsonCode.classList.add("json-code", "relative");
+
+                        const button = document.createElement("div");
+                        button.classList.add("btn","btn-primary", "btn-sm", "position-absolute", "top-5","end-0", "z-3");
+                        button.textContent = "Mostra preview";
+                        button.addEventListener("click", () => {
+                            toggleView(null, this.dataset.id);
+                        });
+
+                        jsonCode.append(button);
+                        container.append(jsonCode);
+
                         fileContainer.append(container);
                         initProfileCard(userCard);
                     }
@@ -126,13 +141,14 @@ function generateUsers() {
                     `;
 
                         file_tab.classList.add("tab");
-                        file_tab.dataset.id = i + 2;
+                        file_tab.dataset.id = this.dataset.id;
                         editorTabs.appendChild(file_tab);
                         toggleActiveTab(file_tab);
                     }
                 });
 
                 sidebar.appendChild(side_file);
+                usersGenerated++;
             });
         })
         .catch(err => ajax.errore(err));
@@ -155,6 +171,21 @@ function initProfileCard(card) {
     });
 }
 
-function toggleView(e){
+function toggleView(e, id){
+    console.log("SOMETHIGN AINT RIGHT", id);
 
+    const currentFileContainer = document.querySelector(`.file-container[data-id="${id}"]`);
+    console.log(currentFileContainer);
+    
+    const userCard = currentFileContainer.getElementsByClassName("user-card")[0];
+    const jsonCode = currentFileContainer.getElementsByClassName("json-code")[0];
+
+    if(userCard.style.display == "none"){
+        userCard.style.display = "block";
+        jsonCode.style.display = "none";
+    }
+    else{
+        userCard.style.display = "none";
+        jsonCode.style.display = "block";
+    }
 }
