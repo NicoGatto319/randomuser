@@ -23,20 +23,15 @@ body {
     display: grid;
     grid-template-rows: 1fr 300px;
     height: 100%;
-    width: auto;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
 }
 
 #workspace {
     width: 100%;
     height: 100%;
-}
-
-#terminal {
-    position: absolute;
-    background: #0c0c0c;
-    height: 300px;
-    width: 100%;
-    bottom: 0px;
+    padding: 0px;
 }
 
 #status-bar {
@@ -49,12 +44,6 @@ body {
     padding-left: 10px;
     display: flex;
     align-items: center;
-}
-
-#topbar {
-    height: 30px;
-    width: 100%;
-    background-color: #181818;
 }
 
 .topbar-file {
@@ -90,30 +79,64 @@ body {
     background-color: #2a2d2e;
 }
 
-#editor-tabs {
-    display: flex;
-    background: #252526;
-    border-bottom: 1px solid #1b1b1b;
-    height: 35px;
-    width: 100%;
+#editor-tabs-container {
+    flex: 1;
+    max-width: 100%;
+    height: 40px;
     overflow-x: auto;
+    overflow-y: hidden;
     white-space: nowrap;
 }
 
+#main-panel,
+#workspace,
+#editor-tabs-container {
+    min-width: 0;
+}
+
+#editor-tabs-container {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+#editor-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    height: 100%;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1)
+}
+
+#editor-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
 .tab {
+    flex-shrink: 0;
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 6px;
     padding: 0 12px;
-    color: #cccccc;
+    color: #ccc;
     font-size: 13px;
     border-right: 1px solid #1b1b1b;
     cursor: default;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid rgba(128, 128, 128, 0.1);
+    border-bottom: 0px;
+    border-top: 0px;
+    user-select: none;
 }
 
 .tab.active {
     background: #1e1e1e;
-    color: #ffffff;
+    color: #fff;
     border-top: 2px solid #007acc;
 }
 
@@ -151,6 +174,8 @@ body {
     height: 20px;
     align-items: center;
     font-size: 10pt;
+    flex-wrap: nowrap;
+    overflow-x: none;
 }
 
 .side-file.active {
@@ -179,7 +204,7 @@ body {
 }
 
 .user-file {
-    padding-left: 80px;
+    padding-left: 70px;
 }
 
 .avatar {
@@ -263,5 +288,5 @@ body {
 .json-code{
     width: 100%;
     height: 100%;
-    color: red;
+    color: white;
 }

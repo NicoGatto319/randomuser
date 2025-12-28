@@ -105,8 +105,6 @@ function generateUsers() {
 
                         const jsonCode = document.createElement("div");
                         jsonCode.style.display = "none";
-                        jsonCode.textContent = "Codice che non ho voglia di aggiungere rn";
-                        jsonCode.classList.add("json-code", "relative");
 
                         const button = document.createElement("div");
                         button.classList.add("btn","btn-primary", "btn-sm", "position-absolute", "top-5","end-0", "z-3");
@@ -116,6 +114,51 @@ function generateUsers() {
                         });
 
                         jsonCode.append(button);
+
+                        const pre = document.createElement("pre");
+                        pre.textContent = 
+                        `{
+    gender: "${user.gender}",
+    email: "${user.email}",
+    phone: "${user.phone}",
+    cell: "${user.cell}",
+    dob: {
+        date: "${user.dob.date}",
+        age: ${user.dob.age}
+    },
+    id: {
+        name: "${user.id.name}",
+        value: "${user.id.value}"
+    },
+    location: {
+        city: "${user.location.city}",
+        state: "${user.location.state}",
+        country: "${user.location.country}"
+    },
+    login: {
+        uuid: "${user.login.uuid}",
+        username: "${user.login.username}",
+        password: "${user.login.password}"
+    },
+    name: {
+        title: "${user.name.title}",
+        first: "${user.name.first}",
+        last: "${user.name.last}"
+    },
+    nat: "${user.nat}",
+    picture: {
+        large: "${user.picture.large}",
+        medium: "${user.picture.medium}",
+        thumbnail: "${user.picture.thumbnail}"
+    },
+    registered: {
+        date: "${user.registered.date}",
+        age: ${user.registered.age}
+    }
+}
+                        `;
+                        jsonCode.append(pre);
+                        jsonCode.classList.add("json-code", "relative");
                         container.append(jsonCode);
 
                         fileContainer.append(container);
