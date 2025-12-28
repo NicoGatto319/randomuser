@@ -24,6 +24,7 @@ function setup(){
         file.addEventListener("click", function(){            
             const tab = tabs.find(t => t.dataset.id === this.dataset.id);
             if(tab){
+                tab.style.display = "flex";
                 toggleActiveTab(tab);
             }
 
@@ -57,33 +58,27 @@ function toggleFolder(e){
 
 }
 
-function toggleActiveTab(tab){
-    const activeTab = document.getElementsByClassName("tab active")[0];
-    
-    if(activeTab.textContent != tab.textContent){
-        activeTab.classList.remove("active");
+function toggleActiveTab(tab) {
+    if (!tab) return;
 
-        tab.classList.add("active");
-        if(tab.style.display == "none"){
-            tab.style.display = "flex"
-        }
-    }
+    const activeTab = document.querySelector(".tab.active");
+    if (activeTab === tab) return;
 
-    const oldActiveFileContainer = document.getElementsByClassName("file-container active")[0];
-    console.log(oldActiveFileContainer);
-    
-    oldActiveFileContainer.classList.remove("active");
+    activeTab.classList.remove("active");
+    tab.classList.add("active");
 
-    const fileContainers = [...document.querySelectorAll(`.file-container`)];
-    const currentContainer = fileContainers.find(l => l.dataset.id == tab.dataset.id);
+    const oldContainer = document.querySelector(".file-container.active");
+    oldContainer?.classList.remove("active");
+
+    const currentContainer = document.querySelector(
+        `.file-container[data-id="${tab.dataset.id}"]`
+    );
     currentContainer.classList.add("active");
 
-    const sideFiles = [...document.getElementsByClassName("side-file")];
-
-    const sideFile = sideFiles.find(f => f.dataset.id === tab.dataset.id);
-    if(sideFile){
-        toggleActiveSideFile(sideFile);
-    }
+    const sideFile = document.querySelector(
+        `.side-file[data-id="${tab.dataset.id}"]`
+    );
+    if (sideFile) toggleActiveSideFile(sideFile);
 }
 
 function toggleActiveSideFile(file){
@@ -95,15 +90,24 @@ function toggleActiveSideFile(file){
     }
 }
 
-function closeTab(tab){
-    tab.style.display = "none";
+function closeTab(tab) {
+    const openTabs = getOpenTabs();
+    const index = openTabs.indexOf(tab);
 
-    const openFiles = [...document.querySelectorAll(".tab")];
-    const found = openFiles.find(el => {
-        return getComputedStyle(el).display !== 'none';
-    });
+    const wasActive = tab.classList.contains("active");
 
-    if(tab.classList.contains("active") && found){
-        toggleActiveTab(tab.nextElementSibling ? tab.nextElementSibling : tab.previousElementSibling);
+    if (wasActive) {
+        const remainingTabs = openTabs.filter(t => t !== tab);
+        const nextTab = remainingTabs[index] || remainingTabs[index - 1];
+
+        toggleActiveTab(nextTab);
     }
+
+    tab.classList.remove("active");
+    tab.style.display = "none";
+}
+
+function getOpenTabs(){
+    return [...document.querySelectorAll(".tab")]
+    .filter(tab => getComputedStyle(tab).display === "flex");
 }

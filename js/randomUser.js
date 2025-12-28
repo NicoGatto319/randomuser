@@ -127,6 +127,7 @@ function generateUsers() {
 
                     [...editorTabs.children].forEach(tab => {
                         if (tab.dataset.id == this.dataset.id) {
+                            tab.style.display = "flex";
                             toggleActiveTab(tab);
                             tabCreated = true;
                         }
