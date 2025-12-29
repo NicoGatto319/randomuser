@@ -12,7 +12,7 @@ function setup(){
         if (event.target.classList.contains("close")) {
             closeTab(tab);        
             return;
-        }    
+        }
 
         toggleActiveTab(tab);
     });
@@ -98,6 +98,10 @@ function closeTab(tab) {
 
     if (wasActive) {
         const remainingTabs = openTabs.filter(t => t !== tab);
+        if(remainingTabs.length == 0){
+            
+        }
+
         const nextTab = remainingTabs[index] || remainingTabs[index - 1];
 
         toggleActiveTab(nextTab);

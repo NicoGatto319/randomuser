@@ -1,19 +1,18 @@
 "use strict";
 let usersGenerated = 2;
 
-function generateUsers() {
+function generateUsers() {    
     const nResults = results.value;
-    const nationalities = nat.value;
+    const nationalities = [...document.querySelectorAll(".form-check-input:checked")].map(chk => chk.value);
     const g = gender.value;
-
+    
     ajax.sendRequest("GET", "/", {
         results: nResults,
-        nat: nationalities,
+        nat: nationalities.join(','),
         gender: g
     })
         .then(httpResponse => {
             const users = httpResponse.data.results;
-            console.log(users);
 
             users.forEach((user, i) => {
                 const side_file = document.createElement("div");
@@ -36,7 +35,7 @@ function generateUsers() {
 
                     if (!containerCreated) {
                         const container = document.createElement("div");
-                        container.classList.add("file-container", "active");
+                        container.classList.add("file-container", "active", "flex-grow-1");
                         container.dataset.id = this.dataset.id;
 
                         const userCard = document.createElement("div");
@@ -116,49 +115,9 @@ function generateUsers() {
                         jsonCode.append(button);
 
                         const pre = document.createElement("pre");
-                        pre.textContent = 
-                        `{
-    gender: "${user.gender}",
-    email: "${user.email}",
-    phone: "${user.phone}",
-    cell: "${user.cell}",
-    dob: {
-        date: "${user.dob.date}",
-        age: ${user.dob.age}
-    },
-    id: {
-        name: "${user.id.name}",
-        value: "${user.id.value}"
-    },
-    location: {
-        city: "${user.location.city}",
-        state: "${user.location.state}",
-        country: "${user.location.country}"
-    },
-    login: {
-        uuid: "${user.login.uuid}",
-        username: "${user.login.username}",
-        password: "${user.login.password}"
-    },
-    name: {
-        title: "${user.name.title}",
-        first: "${user.name.first}",
-        last: "${user.name.last}"
-    },
-    nat: "${user.nat}",
-    picture: {
-        large: "${user.picture.large}",
-        medium: "${user.picture.medium}",
-        thumbnail: "${user.picture.thumbnail}"
-    },
-    registered: {
-        date: "${user.registered.date}",
-        age: ${user.registered.age}
-    }
-}
-                        `;
+                        pre.textContent = JSON.stringify(user, null, 2);
                         jsonCode.append(pre);
-                        jsonCode.classList.add("json-code", "relative");
+                        jsonCode.classList.add("json-code", "flex");
                         container.append(jsonCode);
 
                         fileContainer.append(container);
@@ -216,10 +175,7 @@ function initProfileCard(card) {
 }
 
 function toggleView(e, id){
-    console.log("SOMETHIGN AINT RIGHT", id);
-
     const currentFileContainer = document.querySelector(`.file-container[data-id="${id}"]`);
-    console.log(currentFileContainer);
     
     const userCard = currentFileContainer.getElementsByClassName("user-card")[0];
     const jsonCode = currentFileContainer.getElementsByClassName("json-code")[0];
