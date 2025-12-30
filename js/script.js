@@ -33,24 +33,24 @@ function setup(){
     });
 }
 
-function toggleFolder(e){
-    e.currentTarget.children[0].src = e.currentTarget.children[0].dataset.open == "true" ? "./img/openFolder.png" : "./img/closedFolder.png";
-    e.currentTarget.children[0].dataset.open =  e.currentTarget.children[0].dataset.open == "true" ? "false" : "true";
+function toggleFolder(e){    
+    e.currentTarget.dataset.open =  e.currentTarget.dataset.open == "true" ? "false" : "true";
+    e.currentTarget.children[0].src = e.currentTarget.dataset.open == "true" ? "./img/openFolder.png" : "./img/closedFolder.png";
 
     if(e.currentTarget.textContent.includes("Users")){
         const users = [...document.getElementsByClassName("user-file")];
     
         users.forEach(user => {
-            user.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+            user.style.display = e.currentTarget.dataset.open != "true" ? "none" : "flex";
         });
     }else{
         const sideFiles = [...document.getElementsByClassName("side-file")];
     
         sideFiles.forEach(file => {
-            file.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+            file.style.display = e.currentTarget.dataset.open != "true" ? "none" : "flex";
         });
 
-        users_folder.style.display = e.currentTarget.children[0].dataset.open == "true" ? "none" : "flex";
+        users_folder.style.display = e.currentTarget.dataset.open != "true" ? "none" : "flex";
 
         users_folder.children[0].src = "./img/openFolder.png";
         users_folder.dataset.open = "true";

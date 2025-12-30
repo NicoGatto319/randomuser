@@ -10,11 +10,13 @@ function generateUsers() {
     const nResults = results.value;
     const nationalities = [...document.querySelectorAll(".form-check-input:checked")].map(chk => chk.value);
     const g = gender.value;
+    const s = seed.value;
     
     ajax.sendRequest("GET", "/", {
         results: nResults,
         nat: nationalities.join(','),
-        gender: g
+        gender: g,
+        seed: s,
     })
         .then(httpResponse => {
             const users = httpResponse.data.results;
