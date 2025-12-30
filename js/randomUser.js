@@ -2,6 +2,11 @@
 let usersGenerated = 2;
 
 function generateUsers() {    
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+    
     const nResults = results.value;
     const nationalities = [...document.querySelectorAll(".form-check-input:checked")].map(chk => chk.value);
     const g = gender.value;
