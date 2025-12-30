@@ -94,6 +94,8 @@
                                             </select>
                                         </div>
 
+                                        
+
                                         <div class="col-12">
                                             <label class="form-label">Nazionalità</label>
                                             <div class="card border-secondary text-light" style="background-color: inherit;">
@@ -139,14 +141,63 @@
                             </div>
                         </div>
 
-                        <div id="readme-file" class="file-container" data-id="1">
-                            <h1>Readme</h1>
+                        <div id="readme-file" class="file-container" data-id="1" style="font-family: 'Consolas'; position: relative;">
+                            <div style="position: absolute; top: 0px; padding: 20px;">
+                                <h1 style="font-size: 28px; font-weight: 600; margin: 0 0 8px; color: #fff;">RandomUser</h1>
+
+                                <div style="height: 1px; background: #2d2d2d; margin: 2px 0 14px;"></div>
+
+                                <p style="margin: 0 0 24px; line-height: 1.6; font-size: 14px;">
+                                Per la realizzazione di questo sito web mi sono ispirato all'interfaccia
+                                grafica del text editor Visual Studio Code.
+                                </p>
+
+                                <h2 style="font-size: 22px; font-weight: 600; margin: 0 0 8px; color: #fff;">Descrizione</h2>
+
+                                <div style="height: 1px; background: #2d2d2d; margin: 2px 0 14px;"></div>
+
+                                <p style="margin: 0 0 24px; line-height: 1.6; font-size: 14px;">
+                                Nella sidebar sono presenti i file che possono essere visualizzati nel
+                                pannello principale con un semplice click. Dopo aver aperto i file è
+                                possibile navigare tra i file aperti utilizzando la toolbar. Le cartelle
+                                nella sidebar possono essere chiuse per una navigazione migliore sui
+                                dispositivi mobili cliccando sopra.
+                                </p>
+
+                                <h2 style="font-size: 22px; font-weight: 600; margin: 0 0 8px; color: #fff;">Funzionalità</h2>
+
+                                <div style="height: 1px; background: #2d2d2d; margin: 2px 0 14px;"></div>
+
+                                <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6;">
+                                    <li style="margin-bottom: 12px;">
+                                        <span>randomUser.js</span>: file principale per la generazione degli utenti
+                                        che contiene tutti i filtri possibili. Quando un utente viene generato
+                                        viene creato un file nella cartella
+                                        <span style="color: #ce9178;">Users</span> nella sidebar
+                                    </li>
+
+                                    <li style="margin-bottom: 12px;">
+                                        <span>README.md</span>: una rappresentazione html di questo file README.md
+                                    </li>
+
+                                    <li>
+                                        file nella cartella <span style="color: #ce9178;">Users</span>: questi
+                                        file possono mostrare una preview dell'utente oppure il codice json
+                                        generato dall'api di
+                                        <a href="https://randomuser.me/" target="_blank" style="text-decoration: none;">
+                                        https://randomuser.me/
+                                        </a>.
+                                        Nella modalità preview con un semplice hover è possibile visualizzare il
+                                        dato che si desidera mentre su dispositivi mobili con un click.
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div id="status-bar">
-                <div id="status-message">status</div>
+                <div id="status-message">RandomUser</div>
             </div>
         </div>
     </div>

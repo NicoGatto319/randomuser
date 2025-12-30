@@ -168,7 +168,15 @@ function initProfileCard(card) {
             labelEl.textContent = icon.dataset.label;
             valueEl.textContent = icon.dataset.value;
 
-            card.querySelector(".icon-wrapper.active")?.classList.remove("active");
+            card.querySelector(".icon-wrapper.active").classList.remove("active");
+            icon.classList.add("active");
+        });
+
+        icon.addEventListener("click", () => {
+            labelEl.textContent = icon.dataset.label;
+            valueEl.textContent = icon.dataset.value;
+
+            card.querySelector(".icon-wrapper.active").classList.remove("active");
             icon.classList.add("active");
         });
     });
